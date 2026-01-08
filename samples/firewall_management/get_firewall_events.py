@@ -18,6 +18,7 @@ Creation: 05.13.2022, wozboz@CrowdStrike
 
 
 import json
+import os
 from argparse import ArgumentParser, RawTextHelpFormatter
 from falconpy import FirewallManagement
 
@@ -26,11 +27,13 @@ parser = ArgumentParser(description=__doc__, formatter_class=RawTextHelpFormatte
 req = parser.add_argument_group("required arguments")
 req.add_argument("-k", "--falcon_client_id",
                  help="CrowdStrike Falcon API Client ID",
-                 required=True
+                 default=os.getenv("FALCON_CLIENT_ID"),
+                 required=False
                  )
 req.add_argument("-s", "--falcon_client_secret",
                  help="CrowdStrike Falcon API Client Secret",
-                 required=True
+                 default=os.getenv("FALCON_CLIENT_SECRET"),
+                 required=False
                  )
 parser.add_argument("-b", "--base_url",
                     help="CrowdStrike base URL (only required for GovCloud, pass usgov1)",
@@ -68,18 +71,19 @@ def main():
         raise SystemExit("No firewall events found!")
     first_event_response = falcon.get_events(ids=response["body"]["resources"])
     results.extend(first_event_response["body"]["resources"])
-    response_after = response["body"]["meta"]["pagination"]["after"]
-    while response_after:
-        print("Querying... " + "Queried " + str(len(results)) + " events until now.")
-        next_response = falcon.query_events(filter="",
-                                            limit=500,
-                                            after=response_after
-                                            )
-        next_event_response = falcon.get_events(ids=next_response["body"]["resources"])
-        results.extend(next_event_response["body"]["resources"])
-        if len(results) >= int(TOTAL_LIMIT):
-            break
-        response_after = next_response["body"]["meta"]["pagination"]["after"]
+    if "after" in response["body"]["meta"]["pagination"]:
+        response_after = response["body"]["meta"]["pagination"]["after"]
+        while response_after:
+            print("Querying... " + "Queried " + str(len(results)) + " events until now.")
+            next_response = falcon.query_events(filter="",
+                                                limit=500,
+                                                after=response_after
+                                                )
+            next_event_response = falcon.get_events(ids=next_response["body"]["resources"])
+            results.extend(next_event_response["body"]["resources"])
+            if len(results) >= int(TOTAL_LIMIT):
+                break
+            response_after = next_response["body"]["meta"]["pagination"]["after"]
 
     print("Queried " + str(len(results)) + " events in total.")
     with open('CS_Firewall_Events.json', 'w', encoding="utf-8") as outfile:
