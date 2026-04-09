@@ -1,3 +1,454 @@
+# Version 1.6.1
+## Added features and functionality
++ Added: New __Admission Control Policies__ service collection with 15 operations.
+    - _admission_control_get_policies_
+    - _admission_control_create_policy_
+    - _admission_control_update_policy_
+    - _admission_control_delete_policies_
+    - _admission_control_add_host_groups_
+    - _admission_control_remove_host_groups_
+    - _admission_control_update_policy_precedence_
+    - _admission_control_add_rule_group_custom_rule_
+    - _admission_control_remove_rule_group_custom_rule_
+    - _admission_control_set_rule_group_precedence_
+    - _admission_control_replace_rule_group_selectors_
+    - _admission_control_create_rule_groups_
+    - _admission_control_update_rule_groups_
+    - _admission_control_delete_rule_groups_
+    - _admission_control_query_policies_
+    - `_endpoint/__init__.py`
+    - `_endpoint/_admission_control_policies.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_admission_control_policies.py`
+    - `_payload/__init__.py`
+    - `_payload/_admission_control_policies.py`
+    - `__init__.py`
+    - `admission_control_policies.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_admission_control_policies.py`
+
++ Added: Added two new operations to the __Workflows__ service collection.
+    - _WorkflowExecuteSingleNodeV1_
+    - _v1_child_executions_query_
+    - `_endpoint/__init__.py`
+    - `_endpoint/_workflows.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_workflows.py`
+    - `workflows.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_workflows.py`
+
++ Added: Added `offset` and `limit` parameters to the _WorkflowTriggersCombined_ operation within the __Workflows__ service collection.
+    - `_endpoint/_workflows.py`
+    - `workflows.py`
+
++ Added: Added `triggered_custom_ioa` as an allowed value for the `edge_type` argument in the _combined_edges_get_ operation within the __Threat Graph__ service collection.
+    - `_endpoint/_threatgraph.py`
+    - `threatgraph.py`
+
++ Added: Added `custom_ioa` and `custom_ioas` as allowed values for the `vertex_type` argument in the _combined_summary_get_, _entities_vertices_get_, and _entities_vertices_getv2_ operations within the __Threat Graph__ service collection.
+    - `_endpoint/_threatgraph.py`
+    - `threatgraph.py`
+
++ Added: Added four new operations to the __Sensor Download__ service collection.
+    - _GetCombinedSensorInstallersByQueryV3_
+    - _DownloadSensorInstallerByIdV3_
+    - _GetSensorInstallersEntitiesV3_
+    - _GetSensorInstallersByQueryV3_
+    - `_endpoint/_sensor_download.py`
+    - `sensor_download.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_sensor_download.py`
+
++ Added: Added `password` and `X-File-Password` parameters to the _UploadFileQuickScanPro_ operation within the __Quick Scan Pro__ service collection.
+    - `_endpoint/_quick_scan_pro.py`
+    - `quick_scan_pro.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_quick_scan_pro.py`
+
++ Added: Added nine new operations to the __ML Exclusions__ service collection.
+    - _exclusions_aggregates_v2_
+    - _exclusions_get_all_v2_
+    - _exclusions_perform_action_v2_
+    - _exclusions_get_reports_v2_
+    - _exclusions_get_v2_
+    - _exclusions_create_v2_
+    - _exclusions_update_v2_
+    - _exclusions_delete_v2_
+    - _exclusions_search_v2_
+    - `_endpoint/__init__.py`
+    - `_endpoint/_ml_exclusions.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_ml_exclusions.py`
+    - `_payload/__init__.py`
+    - `_payload/_ml_exclusions.py`
+    - `ml_exclusions.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_ml_exclusions.py`
+
++ Added: Added `group_ids` and `group_names` as allowed values for the `filter` and `sort` arguments in the _ITAutomationCombinedScheduledTasks_ and _ITAutomationSearchScheduledTasks_ operations within the __IT Automation__ service collection.
+    - `_endpoint/_it_automation.py`
+    - `it_automation.py`
+
++ Added: Added nine new operations to the __IOA Exclusions__ service collection.
+    - _ss_ioa_exclusions_aggregates_v2_
+    - _ss_ioa_exclusions_get_reports_v2_
+    - _ss_ioa_exclusions_get_v2_
+    - _ss_ioa_exclusions_create_v2_
+    - _ss_ioa_exclusions_update_v2_
+    - _ss_ioa_exclusions_delete_v2_
+    - _ss_ioa_exclusions_matched_rule_v2_
+    - _ss_ioa_exclusions_new_rules_v2_
+    - _ss_ioa_exclusions_search_v2_
+    - `_endpoint/__init__.py`
+    - `_endpoint/_ioa_exclusions.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_ioa_exclusions.py`
+    - `_payload/__init__.py`
+    - `_payload/_ioa.py`
+    - `ioa_exclusions.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_ioa_exclusions.py`
+
++ Updated: Added deprecation notices to all operations within the __Incidents__ service collection (API will be removed in March 2026).
+    - `_endpoint/_incidents.py`
+    - `incidents.py`
+
++ Added: Added three new operations to the __Correlation Rules__ service collection.
+    - _entities_templates_rules_post_v1_
+    - _entities_templates_get_v1Mixin0_
+    - _queries_templates_get_v1Mixin0_
+    - `_endpoint/_correlation_rules.py`
+    - `_endpoint/deprecated/_correlation_rules.py`
+    - `_payload/__init__.py`
+    - `_payload/_correlation_rules.py`
+    - `correlation_rules.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_correlation_rules.py`
+
++ Added: Added `category` as an allowed filter field in the _query_applications_ operation within the __Discover__ service collection.
+    - `_endpoint/_discover.py`
+    - `_endpoint/deprecated/_discover.py`
+
++ Added: Added `tags_string` as an allowed filter field in the _cloud_compliance_framework_posture_summaries_ and _cloud_compliance_rule_posture_summaries_ operations within the __Cloud Security Compliance__ service collection.
+    - `_endpoint/_cloud_security_compliance.py`
+    - `_endpoint/deprecated/_cloud_security_compliance.py`
+    - `cloud_security_compliance.py`
+
++ Added: Added `gcrn` parameter to the _combined_application_findings_ operation within the __Cloud Security Assets__ service collection (deprecating the `crn` parameter).
+    - `_endpoint/_cloud_security_assets.py`
+    - `_endpoint/deprecated/_cloud_security_assets.py`
+
++ Added: Added `cloud_risks.rule`, `cloud_risks.severity`, and `cloud_risks.status` as allowed filter fields in the _cloud_security_assets_queries_ operation within the __Cloud Security Assets__ service collection.
+    - `_endpoint/_cloud_security_assets.py`
+    - `_endpoint/deprecated/_cloud_security_assets.py`
+    - `cloud_security_assets.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_cloud_security_assets.py`
+
++ Added: Added `cloud_risks.open_risk_count`, `publiclyExposedToTheInternet`, `publiclyExposedAccessRange`, and `publiclyExposedExposureMethod` as allowed sort fields in the _cloud_security_assets_queries_ operation within the __Cloud Security Assets__ service collection.
+    - `_endpoint/_cloud_security_assets.py`
+    - `_endpoint/deprecated/_cloud_security_assets.py`
+
++ Added: Added `organization_ids` parameter to the _cloud_registration_aws_get_accounts_ operation within the __Cloud AWS Registration__ service collection.
+    - `_endpoint/_cloud_aws_registration.py`
+    - `_endpoint/deprecated/_cloud_aws_registration.py`
+    - `cloud_aws_registration.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_cloud_aws_registration.py`
+
++ Added: Added five new operations to the __Cloud Policies__ service collection.
+    - _GetSuppressionRules_
+    - _CreateSuppressionRule_
+    - _UpdateSuppressionRule_
+    - _DeleteSuppressionRules_
+    - _QuerySuppressionRules_
+    - `_endpoint/_cloud_policies.py`
+    - `_payload/__init__.py`
+    - `_payload/_cloud_policies.py`
+    - `cloud_policies.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_cloud_policies.py`
+
++ Added: Added `rule_category`, `rule_cloneable`, `rule_compliance_benchmark_uuid`, `rule_resource_type_name`, and `rule_risk_factor` as allowed filter and sort fields in the _QueryRules_ operation within the __Cloud Policies__ service collection.
+    - `_endpoint/_cloud_policies.py`
+    - `cloud_policies.py`
+
++ Updated: Updated the _CreateRule_ operation description within the __Cloud Policies__ service collection to document rule severity mapping and Runtime IOM Custom Rule requirements.
+    - `_endpoint/_cloud_policies.py`
+    - `cloud_policies.py`
+
++ Added: Added eight new operations to the __ASPM__ service collection.
+    - _PostGroupV2_
+    - _DeleteGroup_
+    - _UpdateDefaultGroup_
+    - _GetGroupV2_
+    - _UpdateGroup_
+    - _GetGroupHierarchy_
+    - _GetGroupsV2_
+    - _GetUsersV2_
+    - `_endpoint/_aspm.py`
+    - `_payload/__init__.py`
+    - `_payload/_aspm.py`
+    - `aspm.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_aspm.py`
+
++ Deprecated: __Overwatch Dashboard__ service collection.
+    - `__init__.py`
+    - `_endpoint/__init__.py`
+    - `_endpoint/_overwatch_dashboard.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_overwatch_dashboard.py`
+    - `overwatch_dashboard.py`
+    - `tests/test_overwatch_dashboard.py`
+
++ Added: Added 6 new operations to the __Case Management__ service collection.
+    - _queries_access_tags_get_v1_
+    - _entities_access_tags_get_v1_
+    - _aggregates_access_tags_post_v1_
+    - _entities_retrieve_rtr_recent_file_post_v1_
+    - _entities_get_rtr_file_metadata_post_v1_
+    - _entities_retrieve_rtr_file_post_v1_
+    - `_endpoint/_case_management.py`
+    - `_endpoint/deprecated/_case_management.py`
+    - `_payload/__init__.py`
+    - `_payload/_case_management.py`
+    - `case_management.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_case_management.py`
+
++ Added: Added new _cloud_registration_gcp_get_entities_ operation to the __Cloud Google Cloud Registration__ service collection.
+    - `_endpoint/_cloud_google_cloud_registration.py`
+    - `_endpoint/deprecated/_cloud_google_cloud_registration.py`
+    - `cloud_google_cloud_registration.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_cloud_google_cloud_registration.py`
+
++ Added: Added new _cspm_evaluations_combined_iom_by_rule_ operation to the __Cloud Security Detections__ service collection.
+    - `_endpoint/_cloud_security_detections.py`
+    - `_endpoint/deprecated/_cloud_security_detections.py`
+    - `cloud_security_detections.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_cloud_security_detections.py`
+
++ Added: Added 11 new operations for the __Data Protection Configuration__ service collection.
+    - _entities_policy_precedence_post_v1_
+    - _entities_local_application_get_
+    - _entities_local_application_create_
+    - _entities_local_application_patch_
+    - _entities_local_application_delete_
+    - _entities_local_application_group_get_
+    - _entities_local_application_group_create_
+    - _entities_local_application_group_patch_
+    - _entities_local_application_group_delete_
+    - _queries_local_application_get_
+    - _queries_local_application_group_get_
+    - `_endpoint/_data_protection_configuration.py`
+    - `_endpoint/deprecated/_data_protection_configuration.py`
+    - `_payload/__init__.py`
+    - `_payload/_data_protection_configuration.py`
+    - `data_protection_configuration.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_data_protection_configuration.py`
+
++ Added: Added `properties.content_patterns_operator` as a supported filter field in the _queries_classification_get_v2_ operation within the __Data Protection Configuration__ service collection.
+    - `_endpoint/_data_protection_configuration.py`
+    - `data_protection_configuration.py`
+
++ Removed: Removed deprecated _AggregateDetections_ and _QueryDetectionIdsByFilter_ operations from the __Falcon Complete Dashboard__ service collection.
+    - `_endpoint/_falcon_complete_dashboard.py`
+    - `_endpoint/deprecated/_falcon_complete_dashboard.py`
+    - `falcon_complete_dashboard.py`
+
+
++ Updated: Renamed _GetAWSAccounts_ to _GetAWSAccountsMixin0_ and _DeleteAWSAccounts_ to _DeleteAWSAccountsMixin0_ in the __Kubernetes Protection__ service collection. Old names are retained for backward compatibility.
+    - `_endpoint/_kubernetes_protection.py`
+    - `_endpoint/deprecated/_kubernetes_protection.py`
+    - `kubernetes_protection.py`
+
++ Added: Added `cloud_account_id`, `cloud_name`, `cloud_region`, `cluster_id`, `cluster_name`, and `namespace` as supported filter fields in the _ReadClusterEnrichment_, _ReadContainerEnrichment_, _ReadDeploymentEnrichment_, _ReadNodeEnrichment_, and _ReadPodEnrichment_ operations within the __Kubernetes Protection__ service collection.
+    - `_endpoint/_kubernetes_protection.py`
+    - `kubernetes_protection.py`
+
++ Added: Added `include_counts` as a query parameter to the _ReadClusterCombinedV2_ operation within the __Kubernetes Protection__ service collection.
+    - `_endpoint/_kubernetes_protection.py`
+    - `kubernetes_protection.py`
+
++ Added: Added `cloud_account_id`, `cloud_name`, `cloud_region`, `cluster_id`, `cluster_name`, `image_name`, and `namespace` as supported filter fields in the _ReadRunningContainerImages_ operation within the __Kubernetes Protection__ service collection.
+    - `_endpoint/_kubernetes_protection.py`
+    - `kubernetes_protection.py`
+
++ Updated: Updated `limit` range from 1-500 to 0-1000, corrected `offset` type from String to Integer, and documented supported values for `status` in the _GetAWSAccountsMixin0_ operation within the __Kubernetes Protection__ service collection.
+    - `kubernetes_protection.py`
+
++ Added: Added eighteen new operations to the __NGSIEM__ service collection.
+    - _UpdateLookupFileEntries_
+    - _ExternalListDataConnections_
+    - _ExternalListDataConnectors_
+    - _ExternalGetDataConnectionStatus_
+    - _ExternalUpdateDataConnectionStatus_
+    - _ExternalGetDataConnectionToken_
+    - _ExternalRegenerateDataConnectionToken_
+    - _ExternalGetDataConnectionByID_
+    - _ExternalCreateDataConnection_
+    - _ExternalUpdateDataConnection_
+    - _ExternalDeleteDataConnection_
+    - _ExternalListConnectorConfigs_
+    - _ExternalCreateConnectorConfig_
+    - _ExternalPatchConnectorConfig_
+    - _ExternalDeleteConnectorConfigs_
+    - _UpdateParserAutoUpdatePolicy_
+    - _InstallParser_
+    - _BulkInstallParsers_
+    - _UpdateParserFromTemplate_
+    - `_endpoint/_ngsiem.py`
+    - `_endpoint/deprecated/_ngsiem.py`
+    - `_payload/__init__.py`
+    - `_payload/_ngsiem.py`
+    - `ngsiem.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_ngsiem.py`
+
++ Added: Added `update_available` and `parser_type` as fields to the _ListParsers_ operation within the __NGSIEM__ service collection.
+    - `_endpoint/_ngsiem.py`
+    - `ngsiem.py`
+
++ Added: New __Serverless Exports__ service collection with 4 operations.
+    - _QueryExportJobsMixin0_
+    - _LaunchExportJobMixin0_
+    - _ReadExportJobsMixin0_
+    - _DownloadExportFileMixin0_
+    - `_endpoint/_serverless_exports.py`
+    - `_payload/_serverless_exports.py`
+    - `serverless_exports.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_serverless_exports.py`
+
++ Added: Added one new operation to the __Spotlight Evaluation Logic__ service collection.
+    - _combinedSupportedEvaluationExt_
+    - `_endpoint/_spotlight_evaluation_logic.py`
+    - `spotlight_evaluation_logic.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_spotlight_evaluation_logic.py`
+
++ Added: Added `cve_reachable` as an allowed filter field in the _get_vulnerabilities_ operation within the __Serverless Vulnerabilities__ service collection.
+    - `_endpoint/_serverless_vulnerabilities.py`
+    - `_endpoint/deprecated/_serverless_vulnerabilities.py`
+    - `serverless_vulnerabilities.py`
+
++ Added: Added `cloud_account_id`, `cloud_name`, `cloud_region`, and `cluster_id` as allowed filter fields in the _read_count_by_date_range_, _read_count_, and _search_and_read_ operations within the __Unidentified Containers__ service collection.
+    - `_endpoint/_unidentified_containers.py`
+    - `_endpoint/deprecated/_unidentified_containers.py`
+    - `unidentified_containers.py`
+
++ Added: Added `cid_name`, `created_at`, `last_login_at`, `status`, and `temporarily_assigned_cids` as allowed sort values for the _query_users_ operation within the __User Management__ service collection.
+    - `_endpoint/_user_management.py`
+    - `_endpoint/deprecated/_user_management.py`
+    - `user_management.py`
+
++ Added: Added 11 new sort fields including `device_policies.application-abuse-prevention`, `device_policies.data-protection-cloud`, `device_policies.identity-endpoint`, `pointer_size`, and `safe_mode` to the _combined_hidden_devices_by_filter_ and _query_devices_by_filter_combined_ operations within the __Hosts__ service collection.
+    - `_endpoint/_hosts.py`
+    - `_endpoint/deprecated/_hosts.py`
+    - `hosts.py`
+
++ Added: Added `index_digest` as an allowed filter field in the _AggregateImageCountByBaseOS_, _AggregateImageCountByState_, _AggregateImageCount_, _CombinedImageIssuesSummary_, _GetCombinedImages_, _CombinedImageDetail_, and _ReadCombinedImagesExport_ operations within the __Container Images__ service collection.
+    - `_endpoint/_container_images.py`
+    - `container_images.py`
+
++ Added: Added `ai_related`, `ai_vulnerability_count`, and `ai_vulnerabilities` as allowed filter and sort fields in the _AggregateImageCount_, _CombinedImageIssuesSummary_, and _ReadCombinedImagesExport_ operations within the __Container Images__ service collection.
+    - `container_images.py`
+
++ Added: Added `ai_related` and `index_digest` as allowed filter fields in the _ReadVulnerabilityCountByActivelyExploited_, _ReadVulnerabilityCountByCPSRating_, _ReadVulnerabilityCountByCVSSScore_, _ReadVulnerabilityCountBySeverity_, _ReadVulnerabilityCount_, and _ReadCombinedVulnerabilities_ operations within the __Container Vulnerabilities__ service collection.
+    - `_endpoint/_container_vulnerabilities.py`
+    - `container_vulnerabilities.py`
+
++ Added: Added `notification_group_id`, `credentials_url`, `credentials_domain`, `credentials_ip`, `domain`, `credential_status`, `bot.operating_system.hardware_id`, and `bot.bot_id` as allowed filter fields in the _QueryNotificationsExposedDataRecordsV1_ operation within the __Recon__ service collection.
+    - `recon.py`
+
++ Added: Added new _incrementUninstallToken_ operation to the __Sensor Update Policy__ service collection.
+    - `_endpoint/_sensor_update_policy.py`
+    - `_payload/__init__.py`
+    - `_payload/_sensor_update_policy.py`
+    - `sensor_update_policy.py`
+
++ Added: Added `add-rule-group` and `remove-rule-group` as allowed action values in the _performSensorUpdatePoliciesAction_ operation within the __Sensor Update Policy__ service collection.
+    - `sensor_update_policy.py`
+
++ Added: Added `risk_provider` parameter to the _getCombinedVulnerabilitiesMetadata_ operation within the __Spotlight Vulnerability Metadata__ service collection.
+    - `_endpoint/_spotlight_vulnerability_metadata.py`
+    - `_endpoint/deprecated/_spotlight_vulnerability_metadata.py`
+    - `spotlight_vulnerability_metadata.py`
+
++ Deprecated: Deprecated four operations within the __Alerts__ service collection: _PostAggregatesAlertsV1_, _PostEntitiesAlertsV1_, _PatchEntitiesAlertsV2_, and _GetQueriesAlertsV1_.
+    - `_endpoint/__init__.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_alerts.py`
+
++ Deprecated: Deprecated one operation within the __CSPM Registration__ service collection: _GetConfigurationDetections_.
+    - `_endpoint/__init__.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_cspm_registration.py`
+
++ Deprecated: Deprecated four operations within the __Detects__ service collection: _GetAggregateDetects_, _UpdateDetectsByIdsV2_, _GetDetectSummaries_, and _QueryDetects_.
+    - `_endpoint/__init__.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_detects.py`
+
++ Deprecated: Deprecated five operations within the __Device Control Policies__ service collection: _getDefaultDeviceControlPolicies_, _updateDefaultDeviceControlPolicies_, _getDeviceControlPolicies_, _updateDeviceControlPolicies_, and _createDeviceControlPolicies_.
+    - `_endpoint/__init__.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_device_control_policies.py`
+
++ Deprecated: Deprecated three operations within the __Downloads__ service collection: _FetchFilesDownloadInfo_, _DownloadFile_, and _EnumerateFile_.
+    - `_endpoint/__init__.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_downloads.py`
+
++ Deprecated: Deprecated five operations within the __MSSP__ service collection: _getCIDGroupMembersBy_, _deleteCIDGroupMembers_, _getCIDGroupById_, _getUserGroupMembersByID_, and _getUserGroupsByID_.
+    - `_endpoint/__init__.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_mssp.py`
+
++ Deprecated: Deprecated one operation within the __Sample Uploads__ service collection: _ArchiveUploadV1_.
+    - `_endpoint/__init__.py`
+    - `_endpoint/deprecated/__init__.py`
+    - `_endpoint/deprecated/_sample_uploads.py`
+
+## Issues resolved
++ Fixed: Corrected HTTP Method from PATCH to POST for the _CreateActionsV1_ operation docstring within the __Recon__ service collection.
+    - `recon.py`
+
++ Fixed: Swagger URLs within the __Cloud Azure Registration__ service collection.
+    - `cloud_azure_registration.py`
+
++ Fixed: Swagger URLs within the __Cloud OCI Registration__ service collection.
+    - `cloud_oci_registration.py`
+
++ Fixed: Added missing `id` parameter to _entities_policy_patch_v2_ and _entities_classification_patch_v2_ operations within the __Data Protection Configuration__ service collection.
+    - `_endpoint/_data_protection_configuration.py`
+    - `data_protection_configuration.py`
+
++ Fixed: Fixed `expires_timestamp` truthiness check in the __Installation Tokens__ payload builder that prevented `None` from being serialized as JSON `null`. Closes #1431.
+    - `_payload/_generic.py`
+
++ Fixed: Fixed route URL formatting for __Falcon Container__ operations that use named `{uuid}` path placeholders. Positional `.format()` was replaced with keyword `.format(uuid=...)` to correctly substitute the UUID in routes like `/image-assessment/entities/reports/v2/{uuid}`.
+    - `_util/_functions.py`
+
++ Fixed: Added validation to the `base_url` setter in `InterfaceConfiguration` to prevent `None`, empty strings, or non-string values from overwriting the base URL.
+    - `_auth_object/_interface_config.py`
+
++ Fixed: Fixed three incorrect aliases in the __Case Management__ service collection. The `aggregates_notification_groups_post_v1` and `aggregates_notification_groups_post_v2` aliases were incorrectly pointing to the entities GET methods instead of the aggregation POST methods, and `entities_notification_groups_get_v2` was pointing to the v1 method instead of v2.
+    - `case_management.py`
+
++ Fixed: Resolves _GetSearchStatusV1_ pagination support. Closes #1383.
+    - Thanks go out to @jayy-77 for identifying and submitting this fix! 🙇
+
++ Fixed: Parameter mismatch / alias support in the _StopSearchV1_ parameter handling. Closes #1398.
+    - Thanks go out to @jayy-77 for identifying and submitting this fix! 🙇
+
+---
+
 # Version 1.6.0
 ## Other
 + Dropped: Support for Python version `3.7`. Developers using this version of Python should pin to versions below `1.6.0`.
